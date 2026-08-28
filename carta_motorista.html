@@ -1,0 +1,2656 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+<title>Missão Secreta ⚽🏆</title>
+
+<style>
+
+/* =====================================================
+   CONFIGURAÇÕES
+===================================================== */
+
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+
+    min-height: 100vh;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    padding: 15px;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    background:
+        linear-gradient(
+            rgba(0,70,30,.78),
+            rgba(0,25,10,.95)
+        ),
+        repeating-linear-gradient(
+            90deg,
+            #159447 0px,
+            #159447 70px,
+            #117d3c 70px,
+            #117d3c 140px
+        );
+
+    overflow-x: hidden;
+}
+
+
+/* =====================================================
+   FUNDO
+===================================================== */
+
+.campo-fundo {
+
+    position: fixed;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    opacity: .18;
+}
+
+.linha-meio {
+
+    position: absolute;
+
+    width: 100%;
+
+    height: 3px;
+
+    background: white;
+
+    top: 50%;
+}
+
+.circulo-meio {
+
+    position: absolute;
+
+    width: 190px;
+
+    height: 190px;
+
+    border:
+        3px solid white;
+
+    border-radius: 50%;
+
+    left: 50%;
+
+    top: 50%;
+
+    transform:
+        translate(-50%,-50%);
+}
+
+
+/* =====================================================
+   CARTÃO
+===================================================== */
+
+.card {
+
+    position: relative;
+
+    z-index: 10;
+
+    width: 100%;
+
+    max-width: 540px;
+
+    background:
+        rgba(255,255,255,.98);
+
+    border-radius: 30px;
+
+    padding: 28px 22px;
+
+    text-align: center;
+
+    box-shadow:
+        0 25px 70px
+        rgba(0,0,0,.45);
+
+    animation:
+        aparecer .6s ease;
+}
+
+
+@keyframes aparecer {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            scale(.85)
+            translateY(30px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            scale(1)
+            translateY(0);
+
+    }
+}
+
+
+/* =====================================================
+   TEXTOS
+===================================================== */
+
+h1 {
+
+    color: #075c2b;
+
+    font-size: 29px;
+
+    margin:
+        12px 0 15px;
+}
+
+h2 {
+
+    color: #075c2b;
+
+    margin:
+        12px 0;
+}
+
+p {
+
+    color: #444;
+
+    font-size: 17px;
+
+    line-height: 1.5;
+}
+
+.emoji {
+
+    font-size: 65px;
+}
+
+.aviso {
+
+    background: #f1f1f1;
+
+    border-radius: 18px;
+
+    padding: 18px;
+
+    margin: 20px 0;
+
+    line-height: 1.5;
+}
+
+
+/* =====================================================
+   TELAS
+===================================================== */
+
+.tela {
+
+    display: none;
+}
+
+.tela.ativa {
+
+    display: block;
+
+    animation:
+        trocarTela .4s ease;
+}
+
+
+@keyframes trocarTela {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateX(20px);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateX(0);
+    }
+}
+
+
+/* =====================================================
+   BOTÕES
+===================================================== */
+
+button {
+
+    width: 100%;
+
+    max-width: 380px;
+
+    border: none;
+
+    border-radius: 50px;
+
+    padding: 16px 20px;
+
+    margin-top: 15px;
+
+    background: #075c2b;
+
+    color: white;
+
+    font-size: 17px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 6px 0 #043d1d;
+
+    transition: .15s;
+
+    touch-action: manipulation;
+}
+
+button:active {
+
+    transform:
+        translateY(4px);
+
+    box-shadow:
+        0 2px 0 #043d1d;
+}
+
+
+/* =====================================================
+   INPUT
+===================================================== */
+
+input[type="date"] {
+
+    width: 100%;
+
+    padding: 16px;
+
+    border-radius: 14px;
+
+    border:
+        2px solid #ddd;
+
+    font-size: 18px;
+
+    text-align: center;
+
+    outline: none;
+
+    margin-top: 10px;
+
+    background: white;
+}
+
+input[type="date"]:focus {
+
+    border-color:
+        #075c2b;
+}
+
+#erroData {
+
+    min-height: 25px;
+
+    font-weight: bold;
+}
+
+
+/* =====================================================
+   SEGREDOS
+===================================================== */
+
+.segredo {
+
+    background: #f5f5f5;
+
+    border:
+        2px solid #ddd;
+
+    border-radius: 17px;
+
+    padding: 17px;
+
+    margin: 12px 0;
+
+    cursor: pointer;
+
+    font-weight: bold;
+
+    transition: .25s;
+
+    touch-action: manipulation;
+}
+
+.segredo:active {
+
+    transform:
+        scale(.97);
+}
+
+.segredo.aberto {
+
+    background: #e8f8ed;
+
+    border-color:
+        #075c2b;
+}
+
+.mensagem {
+
+    display: none;
+
+    margin-top: 10px;
+
+    color: #555;
+
+    font-weight: normal;
+}
+
+
+/* =====================================================
+   JOGO
+===================================================== */
+
+.placar {
+
+    background: #111;
+
+    color: white;
+
+    border-radius: 13px;
+
+    padding: 13px;
+
+    margin: 15px auto;
+
+    font-size: 18px;
+
+    font-weight: bold;
+
+    max-width: 430px;
+}
+
+
+.campo-jogo {
+
+    width: 100%;
+
+    max-width: 440px;
+
+    margin:
+        0 auto;
+
+    padding: 12px;
+
+    border-radius: 22px;
+
+    background:
+        #0c7436;
+}
+
+
+.instrucao {
+
+    background:
+        rgba(0,0,0,.35);
+
+    color: white;
+
+    border-radius: 10px;
+
+    padding: 10px;
+
+    margin-bottom: 10px;
+
+    font-size: 14px;
+}
+
+
+/* =====================================================
+   CAMPO DE FUTEBOL
+===================================================== */
+
+.area-jogo {
+
+    position: relative;
+
+    width: 100%;
+
+    height: 330px;
+
+    overflow: hidden;
+
+    border:
+        5px solid white;
+
+    border-radius: 12px;
+
+    background:
+
+        repeating-linear-gradient(
+            90deg,
+            #159447 0px,
+            #159447 35px,
+            #12863f 35px,
+            #12863f 70px
+        );
+
+    touch-action: none;
+}
+
+
+/* linhas */
+
+.area-jogo::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 100%;
+
+    height: 3px;
+
+    background:
+        rgba(255,255,255,.6);
+
+    top: 50%;
+
+    left: 0;
+}
+
+
+.area-jogo::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 120px;
+
+    height: 120px;
+
+    border:
+        3px solid
+        rgba(255,255,255,.6);
+
+    border-radius: 50%;
+
+    left: 50%;
+
+    top: 50%;
+
+    transform:
+        translate(-50%,-50%);
+}
+
+
+/* =====================================================
+   TRAVES
+===================================================== */
+
+.trave {
+
+    position: absolute;
+
+    background: white;
+
+    z-index: 4;
+}
+
+.trave.esq {
+
+    left: 0;
+
+    top: 0;
+
+    width: 5px;
+
+    height: 100%;
+}
+
+.trave.dir {
+
+    right: 0;
+
+    top: 0;
+
+    width: 5px;
+
+    height: 100%;
+}
+
+.trave.cima {
+
+    left: 0;
+
+    top: 0;
+
+    width: 100%;
+
+    height: 5px;
+}
+
+
+/* =====================================================
+   GOLEIRO
+===================================================== */
+
+#goleiro {
+
+    position: absolute;
+
+    width: 78px;
+
+    height: 78px;
+
+    left: 50%;
+
+    bottom: 8px;
+
+    transform:
+        translateX(-50%);
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    font-size: 58px;
+
+    z-index: 20;
+
+    user-select: none;
+
+    touch-action: none;
+
+    cursor: grab;
+
+    transition:
+        transform .12s ease;
+}
+
+
+#goleiro:active {
+
+    cursor: grabbing;
+}
+
+
+/* =====================================================
+   BOLA
+===================================================== */
+
+#bola {
+
+    position: absolute;
+
+    width: 44px;
+
+    height: 44px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 37px;
+
+    z-index: 15;
+
+    user-select: none;
+
+    pointer-events: none;
+}
+
+
+/* =====================================================
+   RESULTADO
+===================================================== */
+
+.resultado {
+
+    min-height: 62px;
+
+    margin-top: 15px;
+
+    font-size: 21px;
+
+    font-weight: bold;
+
+    color:
+        #075c2b;
+}
+
+
+/* =====================================================
+   BARRA
+===================================================== */
+
+.barra {
+
+    width: 100%;
+
+    height: 9px;
+
+    background: #ddd;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    margin-top: 10px;
+}
+
+.progresso {
+
+    height: 100%;
+
+    width: 0%;
+
+    background:
+        #075c2b;
+
+    transition: .3s;
+}
+
+
+/* =====================================================
+   FINAL
+===================================================== */
+
+.trofeu {
+
+    font-size: 78px;
+
+    animation:
+        balancar 1s
+        infinite alternate;
+}
+
+
+@keyframes balancar {
+
+    from {
+
+        transform:
+            rotate(-7deg)
+            scale(1);
+    }
+
+    to {
+
+        transform:
+            rotate(7deg)
+            scale(1.08);
+    }
+}
+
+
+.carro {
+
+    font-size: 65px;
+}
+
+
+.conquista {
+
+    background:
+        #e8f8ed;
+
+    border:
+        2px solid #075c2b;
+
+    border-radius: 20px;
+
+    padding: 20px;
+
+    margin-top: 20px;
+
+    line-height: 1.5;
+}
+
+.conquista strong {
+
+    color:
+        #075c2b;
+
+    font-size: 21px;
+}
+
+
+.grande {
+
+    font-size: 34px;
+
+    color:
+        #075c2b;
+
+    font-weight: bold;
+}
+
+
+/* =====================================================
+   CONFETES
+===================================================== */
+
+.confete {
+
+    position: fixed;
+
+    top: -40px;
+
+    z-index: 100;
+
+    font-size: 26px;
+
+    pointer-events: none;
+
+    animation:
+        cair linear forwards;
+}
+
+
+@keyframes cair {
+
+    to {
+
+        transform:
+            translateY(110vh)
+            rotate(720deg);
+
+        opacity: 0;
+    }
+}
+
+
+.escondido {
+
+    display:
+        none !important;
+}
+
+
+/* =====================================================
+   CELULAR
+===================================================== */
+
+@media(max-width:480px) {
+
+    body {
+
+        padding: 8px;
+    }
+
+    .card {
+
+        padding:
+            24px 16px;
+
+        border-radius:
+            24px;
+    }
+
+    h1 {
+
+        font-size: 25px;
+    }
+
+    p {
+
+        font-size: 16px;
+    }
+
+    .emoji {
+
+        font-size: 54px;
+    }
+
+    .area-jogo {
+
+        height: 300px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- ==================================================
+     FUNDO
+================================================== -->
+
+<div class="campo-fundo">
+
+    <div class="linha-meio"></div>
+
+    <div class="circulo-meio"></div>
+
+</div>
+
+
+<!-- ==================================================
+     CARTÃO
+================================================== -->
+
+<div class="card">
+
+
+<!-- ==================================================
+     TELA 1
+================================================== -->
+
+<section
+    id="tela1"
+    class="tela ativa"
+>
+
+    <div class="emoji">
+
+        ⚽
+
+    </div>
+
+
+    <h1>
+
+        🚨 CARTA CONFIDENCIAL 🚨
+
+    </h1>
+
+
+    <p>
+
+        Fala, craque! 😎
+
+    </p>
+
+
+    <div class="aviso">
+
+        Você recebeu uma missão
+        extremamente secreta.
+
+        <br><br>
+
+        Existem algumas etapas
+        antes de descobrir
+        a verdadeira surpresa.
+
+        <br><br>
+
+        🤫
+
+        <strong>
+
+            Boa sorte!
+
+        </strong>
+
+    </div>
+
+
+    <button
+        onclick="irPara(2)"
+    >
+
+        🔓 COMEÇAR MISSÃO
+
+    </button>
+
+</section>
+
+
+
+<!-- ==================================================
+     TELA 2
+================================================== -->
+
+<section
+    id="tela2"
+    class="tela"
+>
+
+    <div class="emoji">
+
+        👩🔐
+
+    </div>
+
+
+    <h1>
+
+        PRIMEIRO DESAFIO
+
+    </h1>
+
+
+    <p>
+
+        Para provar que você
+        realmente conhece a família...
+
+    </p>
+
+
+    <div class="aviso">
+
+        <strong>
+
+            Qual é a data de nascimento
+            da sua mãe?
+
+        </strong>
+
+        <br><br>
+
+        🤫 Esta é a senha secreta.
+
+    </div>
+
+
+    <input
+        type="date"
+        id="dataMae"
+    >
+
+
+    <p id="erroData"></p>
+
+
+    <button
+        onclick="verificarData()"
+    >
+
+        🔓 DESBLOQUEAR
+
+    </button>
+
+</section>
+
+
+
+<!-- ==================================================
+     TELA 3
+================================================== -->
+
+<section
+    id="tela3"
+    class="tela"
+>
+
+    <div class="emoji">
+
+        🕵️⚽
+
+    </div>
+
+
+    <h1>
+
+        SEGREDOS DESBLOQUEADOS
+
+    </h1>
+
+
+    <p>
+
+        Você passou pela primeira fase!
+
+        <br><br>
+
+        Agora abra os três segredos.
+
+    </p>
+
+
+    <div
+        class="segredo"
+        onclick="abrirSegredo(1)"
+    >
+
+        🔒 SEGREDO Nº 1
+
+        <div
+            id="msg1"
+            class="mensagem"
+        >
+
+            Você enfrentou muitos
+            desafios até chegar aqui. 💪
+
+        </div>
+
+    </div>
+
+
+    <div
+        class="segredo"
+        onclick="abrirSegredo(2)"
+    >
+
+        🔒 SEGREDO Nº 2
+
+        <div
+            id="msg2"
+            class="mensagem"
+        >
+
+            Teve momentos em que
+            pensou em desistir. 😂
+
+        </div>
+
+    </div>
+
+
+    <div
+        class="segredo"
+        onclick="abrirSegredo(3)"
+    >
+
+        🔒 SEGREDO Nº 3
+
+        <div
+            id="msg3"
+            class="mensagem"
+        >
+
+            Mas você chegou até
+            a grande final! 🏆
+
+        </div>
+
+    </div>
+
+
+    <button
+        id="botaoJogo"
+        class="escondido"
+        onclick="irPara(4)"
+    >
+
+        ⚽ JOGAR DESAFIO FINAL
+
+    </button>
+
+</section>
+
+
+
+<!-- ==================================================
+     TELA 4 - JOGO
+================================================== -->
+
+<section
+    id="tela4"
+    class="tela"
+>
+
+    <div class="emoji">
+
+        🧤⚽
+
+    </div>
+
+
+    <h1>
+
+        DESAFIO DO GOLEIRO
+
+    </h1>
+
+
+    <p>
+
+        Agora começa o verdadeiro
+        desafio! 😈
+
+    </p>
+
+
+    <p>
+
+        <strong>
+
+            DEFENDA 5 BOLAS!
+
+        </strong>
+
+    </p>
+
+
+    <div class="placar">
+
+        🧤 DEFESAS:
+
+        <span id="defesas">
+
+            0
+
+        </span>
+
+        &nbsp; | &nbsp;
+
+        ⚽ CHUTES:
+
+        <span id="tentativas">
+
+            0
+
+        </span>/5
+
+    </div>
+
+
+    <div class="barra">
+
+        <div
+            id="progresso"
+            class="progresso"
+        ></div>
+
+    </div>
+
+
+    <div class="campo-jogo">
+
+
+        <div class="instrucao">
+
+            📱 SEGURE O GOLEIRO
+            E ARRASTE PARA OS LADOS!
+
+            <br>
+
+            🧤 ACOMPANHE A BOLA
+            E TENTE DEFENDER!
+
+        </div>
+
+
+        <div
+            id="campoFutebol"
+            class="area-jogo"
+        >
+
+
+            <div
+                class="trave esq"
+            ></div>
+
+            <div
+                class="trave dir"
+            ></div>
+
+            <div
+                class="trave cima"
+            ></div>
+
+
+            <div
+                id="goleiro"
+            >
+
+                🧤
+
+            </div>
+
+
+            <div
+                id="bola"
+            >
+
+                ⚽
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+    <div
+        id="resultado"
+        class="resultado"
+    >
+
+        PREPARE-SE... ⚽
+
+    </div>
+
+
+    <button
+        id="botaoContinuar"
+        class="escondido"
+        onclick="irPara(5)"
+    >
+
+        🚗 CONTINUAR
+
+    </button>
+
+</section>
+
+
+
+<!-- ==================================================
+     TELA 5
+================================================== -->
+
+<section
+    id="tela5"
+    class="tela"
+>
+
+    <div class="emoji">
+
+        😱
+
+    </div>
+
+
+    <h1>
+
+        CALMA, CRAQUE!
+
+    </h1>
+
+
+    <p>
+
+        Você realmente achou
+        que já tinha acabado? 😂
+
+    </p>
+
+
+    <div class="aviso">
+
+        ⚽ Segredos:
+        <strong>CONCLUÍDO</strong>
+
+        <br><br>
+
+        🧤 Pênaltis:
+        <strong>CONCLUÍDO</strong>
+
+        <br><br>
+
+        🚗 Última missão:
+        <strong>PENDENTE</strong>
+
+    </div>
+
+
+    <p>
+
+        Depois de tudo isso,
+        você merece descobrir
+        a verdade...
+
+    </p>
+
+
+    <button
+        onclick="irPara(6)"
+    >
+
+        🚨 REVELAR A VERDADE
+
+    </button>
+
+</section>
+
+
+
+<!-- ==================================================
+     TELA 6 - FINAL
+================================================== -->
+
+<section
+    id="tela6"
+    class="tela"
+>
+
+    <div class="trofeu">
+
+        🏆
+
+    </div>
+
+
+    <div class="carro">
+
+        🚗💨
+
+    </div>
+
+
+    <h1>
+
+        🚨 PARABÉNS, Elison! 🚨
+
+    </h1>
+
+
+    <h2>
+
+        VOCÊ CONSEGUIU! 🎉
+
+    </h2>
+
+
+    <p>
+
+        Depois de muita luta,
+        nervosismo e ansiedade...
+
+    </p>
+
+
+    <p
+        style="
+        font-size:30px;
+        margin:20px 0;
+        "
+    >
+
+        🥁 🥁 🥁 🥁 🥁
+
+    </p>
+
+
+    <div class="conquista">
+
+
+        <div class="grande">
+
+            🪪🚗
+
+        </div>
+
+
+        <br>
+
+
+        <strong>
+
+            VOCÊ CONSEGUIU
+            SUA CARTEIRA
+            DEFINITIVA!
+
+        </strong>
+
+
+        <br><br>
+
+
+        🏆 CONQUISTA DESBLOQUEADA
+
+
+        <br><br>
+
+
+        <strong>
+
+            MOTORISTA DEFINITIVO(A)
+
+        </strong>
+
+
+        <br><br>
+
+
+        MODO ADULTO ATIVADO! 😂
+
+
+    </div>
+
+
+    <!-- ==============================================
+         BRINCADEIRA DA MORENA
+    =============================================== -->
+
+    <p
+        style="
+        margin-top:25px;
+        font-size:19px;
+        "
+    >
+
+        ⚽ Craque dentro de campo
+
+        <br>
+
+        🚗 Motorista fora dele
+
+    </p>
+
+
+    <div
+        class="conquista"
+        style="
+        margin-top:15px;
+        "
+    >
+
+        <p
+            style="
+            font-size:20px;
+            font-weight:bold;
+            "
+        >
+
+            Agora a pergunta que
+            não quer calar... 👀
+
+        </p>
+
+
+        <p
+            style="
+            font-size:23px;
+            font-weight:bold;
+            "
+        >
+
+            Quando sai a primeira carona
+            para morena? 👀😂
+
+        </p>
+
+
+        <p>
+
+            Porque carteira definitiva
+            você já tem... 🪪🚗
+
+            <br><br>
+
+            <strong>
+
+                agora falta conquistar
+                a passageira. 😏🔥
+
+            </strong>
+
+        </p>
+
+    </div>
+
+
+    <p
+        style="
+        font-size:42px;
+        margin-top:20px;
+        "
+    >
+
+        ⚽🏆🚗💨👀😂
+
+    </p>
+
+
+</section>
+
+
+</div>
+
+
+
+<script>
+
+/* =====================================================
+   NAVEGAÇÃO
+===================================================== */
+
+function irPara(numero) {
+
+
+    document
+        .querySelectorAll(".tela")
+        .forEach(
+            function(tela) {
+
+                tela.classList.remove(
+                    "ativa"
+                );
+
+            }
+        );
+
+
+    const proximaTela =
+        document.getElementById(
+            "tela" + numero
+        );
+
+
+    proximaTela.classList.add(
+        "ativa"
+    );
+
+
+    window.scrollTo({
+
+        top: 0,
+
+        behavior: "smooth"
+
+    });
+
+
+    if (numero === 4) {
+
+        iniciarJogo();
+
+    }
+
+
+    if (numero === 6) {
+
+        setTimeout(
+            soltarConfetes,
+            300
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   DATA DA MÃE
+===================================================== */
+
+const dataCorreta =
+    "1981-05-03";
+
+
+function verificarData() {
+
+
+    const data =
+        document
+        .getElementById(
+            "dataMae"
+        )
+        .value;
+
+
+    const mensagem =
+        document
+        .getElementById(
+            "erroData"
+        );
+
+
+    if (!data) {
+
+        mensagem.style.color =
+            "#c62828";
+
+        mensagem.innerText =
+            "⚠️ Escolha uma data!";
+
+        return;
+
+    }
+
+
+    if (
+        data === dataCorreta
+    ) {
+
+
+        mensagem.style.color =
+            "#075c2b";
+
+
+        mensagem.innerText =
+            "✅ SENHA CORRETA! ACESSO LIBERADO!";
+
+
+        setTimeout(
+            function() {
+
+                irPara(3);
+
+            },
+            900
+        );
+
+
+    }
+
+    else {
+
+
+        mensagem.style.color =
+            "#c62828";
+
+
+        mensagem.innerText =
+            "❌ Data incorreta! Tente novamente. 😂";
+
+    }
+
+}
+
+
+/* =====================================================
+   SEGREDOS
+===================================================== */
+
+let quantidadeSegredos = 0;
+
+
+function abrirSegredo(numero) {
+
+
+    const mensagem =
+        document.getElementById(
+            "msg" + numero
+        );
+
+
+    const caixa =
+        mensagem.parentElement;
+
+
+    if (
+        mensagem.style.display !==
+        "block"
+    ) {
+
+
+        mensagem.style.display =
+            "block";
+
+
+        caixa.classList.add(
+            "aberto"
+        );
+
+
+        quantidadeSegredos++;
+
+    }
+
+
+    if (
+        quantidadeSegredos >= 3
+    ) {
+
+
+        document
+            .getElementById(
+                "botaoJogo"
+            )
+            .classList.remove(
+                "escondido"
+            );
+
+    }
+
+}
+
+
+/* =====================================================
+   VARIÁVEIS DO JOGO
+===================================================== */
+
+let jogoAtivo = false;
+
+let animacao = null;
+
+let tentativasJogo = 0;
+
+let defesasJogo = 0;
+
+
+/* posição da bola */
+
+let bolaX = 50;
+
+let bolaY = 20;
+
+
+/* velocidade */
+
+let velocidadeX = .55;
+
+let velocidadeY = .48;
+
+
+/* direção */
+
+let direcaoX = 1;
+
+let direcaoY = 1;
+
+
+/* tempo */
+
+let ultimoTempo = 0;
+
+
+/* goleiro */
+
+let goleiroX = 50;
+
+let arrastandoGoleiro = false;
+
+
+/* =====================================================
+   ELEMENTOS
+===================================================== */
+
+const campo =
+    document.getElementById(
+        "campoFutebol"
+    );
+
+
+const goleiro =
+    document.getElementById(
+        "goleiro"
+    );
+
+
+const bola =
+    document.getElementById(
+        "bola"
+    );
+
+
+/* =====================================================
+   INICIAR JOGO
+===================================================== */
+
+function iniciarJogo() {
+
+
+    if (animacao) {
+
+        cancelAnimationFrame(
+            animacao
+        );
+
+    }
+
+
+    jogoAtivo = true;
+
+
+    tentativasJogo = 0;
+
+    defesasJogo = 0;
+
+
+    velocidadeX = .55;
+
+    velocidadeY = .48;
+
+
+    document
+        .getElementById(
+            "defesas"
+        )
+        .innerText =
+            "0";
+
+
+    document
+        .getElementById(
+            "tentativas"
+        )
+        .innerText =
+            "0";
+
+
+    document
+        .getElementById(
+            "progresso"
+        )
+        .style.width =
+            "0%";
+
+
+    document
+        .getElementById(
+            "resultado"
+        )
+        .innerHTML =
+            "⚽ PREPARE-SE!";
+
+
+    document
+        .getElementById(
+            "botaoContinuar"
+        )
+        .classList.add(
+            "escondido"
+        );
+
+
+    goleiroX = 50;
+
+
+    goleiro.style.left =
+        "50%";
+
+
+    bolaX =
+        15 +
+        Math.random() * 70;
+
+
+    bolaY = 12;
+
+
+    direcaoX =
+        Math.random() > .5
+        ? 1
+        : -1;
+
+
+    direcaoY = 1;
+
+
+    ultimoTempo = 0;
+
+
+    atualizarGoleiro();
+
+
+    setTimeout(
+        function() {
+
+            if (jogoAtivo) {
+
+                animacao =
+                    requestAnimationFrame(
+                        loopJogo
+                    );
+
+            }
+
+        },
+        900
+    );
+
+}
+
+
+/* =====================================================
+   MOVIMENTO CONTÍNUO
+===================================================== */
+
+function loopJogo(tempo) {
+
+
+    if (!jogoAtivo) {
+
+        return;
+
+    }
+
+
+    if (!ultimoTempo) {
+
+        ultimoTempo =
+            tempo;
+
+    }
+
+
+    const delta =
+        tempo -
+        ultimoTempo;
+
+
+    ultimoTempo =
+        tempo;
+
+
+    /*
+       BOLA ANDANDO
+    */
+
+    bolaX +=
+        velocidadeX *
+        direcaoX *
+        (delta / 16);
+
+
+    bolaY +=
+        velocidadeY *
+        direcaoY *
+        (delta / 16);
+
+
+    /*
+       REBATE LATERAL
+    */
+
+    if (bolaX >= 94) {
+
+        bolaX = 94;
+
+        direcaoX = -1;
+
+    }
+
+
+    if (bolaX <= 6) {
+
+        bolaX = 6;
+
+        direcaoX = 1;
+
+    }
+
+
+    /*
+       REBATE NO TOPO
+    */
+
+    if (bolaY <= 5) {
+
+        bolaY = 5;
+
+        direcaoY = 1;
+
+    }
+
+
+    /*
+       CHEGOU NO GOLEIRO
+    */
+
+    if (bolaY >= 82) {
+
+        verificarDefesa();
+
+        return;
+
+    }
+
+
+    atualizarBola();
+
+
+    animacao =
+        requestAnimationFrame(
+            loopJogo
+        );
+
+}
+
+
+/* =====================================================
+   ATUALIZAR BOLA
+===================================================== */
+
+function atualizarBola() {
+
+    bola.style.left =
+        bolaX + "%";
+
+
+    bola.style.top =
+        bolaY + "%";
+
+
+    bola.style.transform =
+        "translate(-50%,-50%)";
+
+}
+
+
+/* =====================================================
+   ATUALIZAR GOLEIRO
+===================================================== */
+
+function atualizarGoleiro() {
+
+    goleiro.style.left =
+        goleiroX + "%";
+
+    goleiro.style.transform =
+        "translateX(-50%)";
+
+}
+
+
+/* =====================================================
+   VERIFICAR DEFESA
+===================================================== */
+
+function verificarDefesa() {
+
+
+    jogoAtivo = false;
+
+
+    cancelAnimationFrame(
+        animacao
+    );
+
+
+    tentativasJogo++;
+
+
+    document
+        .getElementById(
+            "tentativas"
+        )
+        .innerText =
+            tentativasJogo;
+
+
+    /*
+       DISTÂNCIA ENTRE
+       BOLA E GOLEIRO
+    */
+
+    const distancia =
+        Math.abs(
+            bolaX -
+            goleiroX
+        );
+
+
+    /*
+       ÁREA DE DEFESA
+    */
+
+    if (
+        distancia <= 12
+    ) {
+
+
+        defesasJogo++;
+
+
+        document
+            .getElementById(
+                "defesas"
+            )
+            .innerText =
+                defesasJogo;
+
+
+        mostrarDefesa();
+
+    }
+
+    else {
+
+        mostrarGol();
+
+    }
+
+
+    /*
+       PROGRESSO
+    */
+
+    document
+        .getElementById(
+            "progresso"
+        )
+        .style.width =
+            (
+                tentativasJogo /
+                5 *
+                100
+            ) + "%";
+
+
+    /*
+       PRÓXIMA RODADA
+    */
+
+    setTimeout(
+        proximaBola,
+        1000
+    );
+
+}
+
+
+/* =====================================================
+   DEFESA
+===================================================== */
+
+function mostrarDefesa() {
+
+
+    document
+        .getElementById(
+            "resultado"
+        )
+        .innerHTML =
+
+        "🧤 DEFENDEEEEEU! 🔥<br>" +
+
+        "QUE DEFESA, CRAQUE! 🏆";
+
+
+    goleiro.style.transform =
+        "translateX(-50%) scale(1.35) rotate(-15deg)";
+
+
+    setTimeout(
+        function() {
+
+            goleiro.style.transform =
+                "translateX(-50%) scale(1)";
+
+        },
+        350
+    );
+
+}
+
+
+/* =====================================================
+   GOL
+===================================================== */
+
+function mostrarGol() {
+
+
+    document
+        .getElementById(
+            "resultado"
+        )
+        .innerHTML =
+
+        "⚽ GOOOOOOOOL! 😂<br>" +
+
+        "Essa passou pelo goleiro!";
+
+}
+
+
+/* =====================================================
+   PRÓXIMA BOLA
+===================================================== */
+
+function proximaBola() {
+
+
+    if (
+        tentativasJogo >= 5
+    ) {
+
+
+        finalizarJogo();
+
+        return;
+
+    }
+
+
+    /*
+       DEIXA MAIS DIFÍCIL
+    */
+
+    velocidadeX += .07;
+
+    velocidadeY += .05;
+
+
+    /*
+       NOVA POSIÇÃO
+    */
+
+    bolaX =
+        10 +
+        Math.random() * 80;
+
+
+    bolaY =
+        8 +
+        Math.random() * 20;
+
+
+    /*
+       NOVA DIREÇÃO
+    */
+
+    direcaoX =
+        Math.random() > .5
+        ? 1
+        : -1;
+
+
+    direcaoY = 1;
+
+
+    ultimoTempo = 0;
+
+
+    atualizarBola();
+
+
+    jogoAtivo = true;
+
+
+    document
+        .getElementById(
+            "resultado"
+        )
+        .innerHTML =
+            "⚽ VEM OUTRA!";
+
+
+    animacao =
+        requestAnimationFrame(
+            loopJogo
+        );
+
+}
+
+
+/* =====================================================
+   FINAL DO JOGO
+===================================================== */
+
+function finalizarJogo() {
+
+
+    jogoAtivo = false;
+
+
+    let mensagem;
+
+
+    if (
+        defesasJogo === 5
+    ) {
+
+
+        mensagem =
+
+            "🏆 INACREDITÁVEL! 🏆<br>" +
+
+            "VOCÊ PEGOU TODAS AS 5!";
+
+    }
+
+    else if (
+        defesasJogo >= 3
+    ) {
+
+
+        mensagem =
+
+            "🔥 CRAQUE! 🔥<br>" +
+
+            "Você defendeu " +
+
+            defesasJogo +
+
+            " de 5!";
+
+    }
+
+    else {
+
+
+        mensagem =
+
+            "😂 FOI QUASE!<br>" +
+
+            "Você defendeu " +
+
+            defesasJogo +
+
+            " de 5!";
+
+    }
+
+
+    document
+        .getElementById(
+            "resultado"
+        )
+        .innerHTML =
+            mensagem;
+
+
+    document
+        .getElementById(
+            "botaoContinuar"
+        )
+        .classList.remove(
+            "escondido"
+        );
+
+}
+
+
+/* =====================================================
+   CONTROLE NO CELULAR
+===================================================== */
+
+goleiro.addEventListener(
+    "touchstart",
+    function(event) {
+
+        arrastandoGoleiro =
+            true;
+
+        event.preventDefault();
+
+    },
+    {
+        passive: false
+    }
+);
+
+
+/* =====================================================
+   ARRASTAR GOLEIRO
+===================================================== */
+
+document.addEventListener(
+    "touchmove",
+    function(event) {
+
+
+        if (
+            !arrastandoGoleiro
+        ) {
+
+            return;
+
+        }
+
+
+        event.preventDefault();
+
+
+        const toque =
+            event.touches[0];
+
+
+        const rect =
+            campo.getBoundingClientRect();
+
+
+        let x =
+            toque.clientX -
+            rect.left;
+
+
+        let porcentagem =
+            (
+                x /
+                rect.width
+            ) * 100;
+
+
+        porcentagem =
+            Math.max(
+                10,
+                Math.min(
+                    90,
+                    porcentagem
+                )
+            );
+
+
+        goleiroX =
+            porcentagem;
+
+
+        atualizarGoleiro();
+
+    },
+    {
+        passive: false
+    }
+);
+
+
+/* =====================================================
+   SOLTAR DEDO
+===================================================== */
+
+document.addEventListener(
+    "touchend",
+    function() {
+
+        arrastandoGoleiro =
+            false;
+
+    }
+);
+
+
+/* =====================================================
+   MOUSE
+===================================================== */
+
+goleiro.addEventListener(
+    "mousedown",
+    function() {
+
+        arrastandoGoleiro =
+            true;
+
+    }
+);
+
+
+document.addEventListener(
+    "mousemove",
+    function(event) {
+
+
+        if (
+            !arrastandoGoleiro
+        ) {
+
+            return;
+
+        }
+
+
+        const rect =
+            campo.getBoundingClientRect();
+
+
+        let x =
+            event.clientX -
+            rect.left;
+
+
+        let porcentagem =
+            (
+                x /
+                rect.width
+            ) * 100;
+
+
+        porcentagem =
+            Math.max(
+                10,
+                Math.min(
+                    90,
+                    porcentagem
+                )
+            );
+
+
+        goleiroX =
+            porcentagem;
+
+
+        atualizarGoleiro();
+
+    }
+);
+
+
+document.addEventListener(
+    "mouseup",
+    function() {
+
+        arrastandoGoleiro =
+            false;
+
+    }
+);
+
+
+/* =====================================================
+   CONFETES
+===================================================== */
+
+function soltarConfetes() {
+
+
+    const emojis = [
+
+        "⚽",
+        "🏆",
+        "🎉",
+        "🎊",
+        "🚗",
+        "🥳",
+        "⭐",
+        "🔥",
+        "🪪"
+
+    ];
+
+
+    for (
+        let i = 0;
+        i < 100;
+        i++
+    ) {
+
+
+        const confete =
+            document.createElement(
+                "div"
+            );
+
+
+        confete.className =
+            "confete";
+
+
+        confete.innerText =
+            emojis[
+                Math.floor(
+                    Math.random() *
+                    emojis.length
+                )
+            ];
+
+
+        confete.style.left =
+            Math.random() *
+            100 +
+            "vw";
+
+
+        confete.style.animationDuration =
+            (
+                2 +
+                Math.random() * 3
+            ) +
+            "s";
+
+
+        document.body.appendChild(
+            confete
+        );
+
+
+        setTimeout(
+            function() {
+
+                confete.remove();
+
+            },
+            5000
+        );
+
+    }
+
+}
+
+</script>
+
+</body>
+
+</html>
+```
+
